@@ -1,47 +1,41 @@
-# 📂 Sistema de Gestión para Centro Deportivo
+# Sports Center Management System
 
-Este proyecto es una aplicación de escritorio desarrollada en **Java** (utilizando Swing para la GUI) que funciona como un **Sistema de Gestión de Datos** para un centro deportivo. Su principal foco técnico es la implementación de **funciones de Persistencia de Datos** a través de archivos de texto (`.txt`).
+**English** · [Español](README.es.md)
 
-El sistema permite la administración completa del ciclo de vida de los datos de deportistas y sesiones de entrenamiento.
+Java Swing desktop app that manages athletes, coaches and training sessions for a sports center. Its technical focus is a **file-based persistence layer** (`ManejoArchivo.java`) that implements full CRUD over plain-text files instead of a relational database.
 
----
+## Features
 
-## ✨ Funcionalidades y Enfoque Técnico
+| Module | What it does | Persistence |
+|---|---|---|
+| Sessions | Schedule training sessions (date, time, coach, specialty) and delete them | `sesiones.txt` |
+| Athletes | Add, edit and remove athletes (ID number, name, phone, sport/injury) | `deportistas.txt` |
+| Views | Tables of athletes, coaches and scheduled sessions | Read into `JTable` via `DefaultTableModel` |
+| Reset | Delete and regenerate the data files to restore the initial state | All `.txt` files |
 
-El valor del proyecto reside en la implementación de la capa de acceso a datos (`ManejoArchivo.java`), que gestiona la información sin depender de una base de datos relacional tradicional.
+Records are located by key fields (for example, the ID number) to update or delete specific lines.
 
-### 1. Gestión de Archivos y Persistencia (CRUD)
+## Tech stack
 
-* **Creación y Escritura:** Funciones para crear archivos de texto y escribir nuevos registros de deportistas y sesiones.
-* **Lectura y Carga:** Métodos para leer archivos de texto y cargar datos en tiempo real en la interfaz gráfica (`DefaultTableModel`).
-* **Modificación y Eliminación:** Lógica implementada para buscar registros por campos clave (ej., cédula) y actualizar o eliminar líneas específicas dentro de los archivos de texto.
-* **Reiniciar Datos:** Capacidad para eliminar y regenerar archivos de datos, restaurando el sistema a un estado inicial.
+Java · Swing (multiple `JFrame` windows) · `java.io` (`BufferedReader`, `PrintWriter`, `File`) · Apache NetBeans
 
-### 2. Módulos de la Aplicación
+## Getting started
 
-| Módulo | Descripción | Persistencia de Datos |
-| :--- | :--- | :--- |
-| **Registro de Sesiones** | Permite agendar nuevas sesiones de entrenamiento con detalles (fecha, hora, entrenador, especialidad). | Escritura de datos en `sesiones.txt`. |
-| **Deportistas** | Modificación, alta y baja de deportistas. Almacena la cédula, nombre, celular y deporte/lesión. | Escritura/modificación en `deportistas.txt`. |
-| **Visualización** | Muestra el listado de deportistas, entrenadores y sesiones programadas en tablas interactivas. | Lectura de archivos y carga en `JTable`. |
+Clone the repository, open it in Apache NetBeans (main class: `CentroDeportivo.java`), then build and run.
 
-## 💻 Tecnologías
+## Project structure
 
-* **Lenguaje de Programación:** Java
-* **Entorno de Desarrollo (IDE):** Apache NetBeans IDE
-* **Interfaz Gráfica:** Java Swing (Múltiples `JFrame` para la navegación)
-* **Persistencia:** `java.io` (Manejo de `BufferedReader`, `PrintWriter`, `File`)
+```
+CentroDeportivo.java          # main window
+ManejoArchivo.java            # file-based CRUD layer
+NuevaSesion / EliminarSesion / SesionesProgramadas   # session screens
+VerDeportistas / ModificarDeportistas                # athlete screens
+Reiniciar.java                # data reset
+*.txt                         # data files
+```
 
-## 🚀 Cómo Ejecutar el Proyecto
+## Authors
 
-1.  **Obtener el Código Fuente:** Clonar este repositorio.
-2.  **Abrir en NetBeans:** Abre el proyecto en Apache NetBeans IDE (el archivo principal es `CentroDeportivo.java`).
-3.  **Ejecutar:** Compila y lanza la interfaz gráfica directamente desde el IDE.
-
----
-
-## 👥 Autoras
-
-* **Valeria Florez Sarmiento**
-* María Fernanda Viloria Zapata
-* Katherin Barrera Lopez
+- **Valeria Florez Sarmiento** · [GitHub](https://github.com/valeriaflorezs)
+- María Fernanda Viloria Zapata
+- Katherin Barrera López
